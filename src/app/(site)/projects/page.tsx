@@ -1,5 +1,4 @@
 import React from "react"
-import { WorkHero } from "./WorkHero"
 import { ProjectsStatic } from "./ProjectsStatic"
 import { RecruiterContact } from "@/components/RecruiterContact"
 import { Metadata } from "next"
@@ -23,7 +22,6 @@ const page = () => {
           __html: JSON.stringify([projectsSchema, breadcrumbSchema]),
         }}
       />
-      <WorkHero />
       <ProjectsStatic />
       <RecruiterContact />
     </main>

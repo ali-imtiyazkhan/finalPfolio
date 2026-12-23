@@ -1,44 +1,46 @@
-import { HeroScrollClick } from "@/components/HeroScrollClick"
-import { ActivityDot } from "@/components/ui/ActivityDot"
-import { AnimatedElement } from "@/components/ui/AnimatedElement"
-import { CallToActionButton } from "@/components/ui/CallToActionButton"
+import { SITE_NAP, SITE_SLUGS } from "@/config/siteConfig"
+
+const NAME = ["Imtiyaz", "A.", "Khan"]
 
 export const HeroV2 = () => {
   return (
-    <section className="mx-auto max-w-6xl pt-25 sm:pt-28 md:pt-32">
-      <div className="inside relative flex [flex:1.5_0_0px] px-5.5 pb-12 md:px-11 md:pb-24">
-        <div className="flex max-w-lg flex-col gap-8 md:min-w-sm">
-          <AnimatedElement
-            element="span"
-            delay={0.6}
-            className="z-2 inline-flex items-center gap-2 self-start rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] shadow-md transition-colors"
-          >
-            <ActivityDot /> Open to work
-          </AnimatedElement>
+    <section className="wrap">
+      <div className="@container flex min-h-svh flex-col pt-24 pb-8 md:pt-32 md:pb-10">
+        <div className="grid flex-1 grid-cols-1 content-start gap-12 md:grid-cols-2 md:content-center md:items-center">
+          <div className="flex max-w-md flex-col items-start gap-7">
+            <p className="text-2xl leading-[1.2] tracking-[-0.025em] text-[var(--text-muted)] md:text-3xl">
+              <strong className="font-medium text-[var(--text-primary)]">Backend-focused full-stack developer.</strong> Specializing in Next.js, Go, Rust, Redis,
+              and Kafka.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href="#contact" className="btn-solid">
+                Get in touch
+              </a>
+              <a href={SITE_NAP.profiles.github} target="_blank" rel="noopener noreferrer" className="btn-line">
+                GitHub
+              </a>
+            </div>
+          </div>
 
-          <h1 className="xs:text-5xl relative z-5 text-4xl leading-[1] font-medium tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-7xl">
-            <AnimatedElement element="span" offsetPx={20} fadeDirection="left" className="inline-block">
-              Imtiyaz A. Khan
-            </AnimatedElement>{" "}
-            <br />
-            <AnimatedElement element="span" offsetPx={40} delay={0.2} fadeDirection="top" className="inline-block"></AnimatedElement>
-            <AnimatedElement element="span" delay={0.4} offsetPx={20} fadeDirection="left" className="inline-block text-[var(--text-muted)]">
-              Portfolio
-            </AnimatedElement>
-          </h1>
-
-          <AnimatedElement element="p" delay={0.6} className="max-w-xs text-sm leading-snug tracking-tight text-[var(--text-secondary)] md:max-w-sm md:pr-4 md:text-base">
-            <strong className="font-semibold text-[var(--text-primary)]">Backend-focused Full Stack Developer.</strong> Specializing in Next.js, Go, Rust, Redis, and Kafka.
-          </AnimatedElement>
-
-          <CallToActionButton />
+          {/* The project cards measure this box and fan out over it, then fly to the grid on scroll */}
+          <a
+            href={`${SITE_SLUGS.home}#projects-grid`}
+            data-stack-target-id
+            aria-label="Scroll to selected projects"
+            className="block aspect-[16/10] w-[62%] justify-self-center motion-reduce:hidden md:w-[66%]"
+          />
         </div>
-        {/* Don't remove this span */}
-        <span data-stack-target-id className="xs:ml-[8%] [flex:1 _0_0px] xs:mt-20 mt-24 ml-[4%] h-1 w-2 sm:mt-11 xl:ml-[16%]" />
-        <HeroScrollClick />
 
-        {/* subtle background ellipse */}
-        <div className="pointer-events-none absolute inset-y-0 left-1/3 -z-1 hidden w-full bg-radial from-indigo-500/10 via-transparent to-transparent blur-3xl md:block" />
+        <h1 className="hero-name mt-12 font-medium text-[var(--text-primary)]" aria-label={NAME.join(" ")}>
+          {NAME.map((word, i) => (
+            <span key={word} aria-hidden="true">
+              <span className="hero-word" style={{ "--i": i } as React.CSSProperties}>
+                <span>{word}</span>
+              </span>{" "}
+              {i === 0 && <br className="md:hidden" />}
+            </span>
+          ))}
+        </h1>
       </div>
     </section>
   )

@@ -1,64 +1,31 @@
-import Image from "next/image"
-import { H3, Text } from "@/components/ui/Elements"
-import { MotionDiv } from "@/lib/lazy-ui"
-import { Icon } from "./Icon"
-import profilePhoto from "@/../public/images/profile.webp"
 import { SITE_NAP } from "@/config/siteConfig"
-import { Mail } from "@react-zero-ui/icon-sprite"
-import { BlackButtonLink } from "@/components/ui/BlackButton"
-import { WhiteButtonLink } from "@/components/ui/WhiteButtonLink"
+import { CopyEmail } from "./CopyEmail"
 
 export const RecruiterContact: React.FC = () => {
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-[var(--border)] transition-colors duration-200">
-      <div className="inside-container-small">
-        <MotionDiv
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 100, damping: 14 }}
-          viewport={{ once: true, amount: 0.5 }}
-          className="relative z-1 mx-auto flex w-full max-w-2xl flex-col items-center gap-8 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-5.5 transition-colors duration-200 max-lg:text-center max-sm:px-4 sm:p-8"
+    <section id="contact" className="wrap pt-24 pb-28 md:pt-40 md:pb-48">
+      <div className="@container">
+        <h2 className="max-w-3xl text-3xl leading-[1.12] font-medium tracking-[-0.035em] md:text-5xl">
+          Building something amazing? Let&apos;s chat.{" "}
+          <span className="text-[var(--text-muted)]">I&apos;m looking for teams that value product quality, performance, and thoughtful UX.</span>
+        </h2>
+
+        <a
+          href={`mailto:${SITE_NAP.email}`}
+          className="mt-16 block w-fit text-[9.2cqw] leading-tight font-medium tracking-[-0.05em] whitespace-nowrap underline decoration-[var(--border-hover)] decoration-[0.04em] underline-offset-[0.14em] transition-colors duration-300 hover:decoration-[var(--text-primary)] md:mt-28"
         >
-          <div className="flex w-fit items-center gap-3 p-2 max-lg:justify-center">
-            <div className="relative h-12 w-12 overflow-hidden rounded-full ring-4 ring-[var(--border)]">
-              <Image src={profilePhoto} alt="Imtiyaz A. Khan" fill sizes="80px" className="object-cover" />
-            </div>
-            <div className="flex flex-col items-start text-sm whitespace-nowrap text-[var(--text-secondary)]">
-              <h2 className="font-medium text-[var(--text-primary)]">Imtiyaz A. Khan</h2>
-              <p className="text-[var(--text-muted)]">Full-Stack - Backend Focused</p>
-            </div>
-          </div>
+          {SITE_NAP.email}
+        </a>
 
-          <div className="flex flex-col items-center gap-4 max-lg:items-center">
-            <H3 className="text-center font-normal tracking-tight text-[var(--text-primary)]">
-              <span>
-                Building Something Amazing? <br />
-              </span>
-              <span className="text-[var(--text-muted)]">Let&apos;s chat.</span>
-            </H3>
-            <Text className="max-w-2xl text-center text-balance text-[var(--text-secondary)]">
-              I build fast, accessible web apps with React, Next.js, and TypeScript. I&apos;m looking for teams that value product quality, performance, and
-              thoughtful UX.
-            </Text>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4 max-lg:justify-center">
-            <BlackButtonLink href={`mailto:${SITE_NAP.email}`}>
-              <Mail height={18} width={18} className="h-[18px] w-[18px]" />
-              Email me
-            </BlackButtonLink>
-
-            <WhiteButtonLink href={SITE_NAP.profiles.linkedIn}>
-              <Icon name="linkedin" height={18} width={18} className="h-[18px] w-[18px]" />
-              LinkedIn
-            </WhiteButtonLink>
-            <WhiteButtonLink href={SITE_NAP.profiles.github}>
-              <Icon name="github" height={18} width={18} className="h-[18px] w-[18px]" />
-              GitHub
-            </WhiteButtonLink>
-          </div>
-
-        </MotionDiv>
+        <div className="mt-10 flex flex-wrap gap-3 md:mt-14">
+          <CopyEmail email={SITE_NAP.email} />
+          <a href="/Imtiyaz_Khan_Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-line">
+            Resume
+          </a>
+          <a href={SITE_NAP.profiles.linkedIn} target="_blank" rel="noopener noreferrer" className="btn-line">
+            LinkedIn
+          </a>
+        </div>
       </div>
     </section>
   )

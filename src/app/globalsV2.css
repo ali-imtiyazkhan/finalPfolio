@@ -40,41 +40,51 @@ html {
     0px 25px 25px -3.75px rgba(0, 0, 0, 0.11), 0px -5px 5px -3.75px rgba(0, 0, 0, 0.11);
 
   /* Light Theme Tokens */
-  --bg: #ffffff;
+  --bg: #faf9f5;
   --bg-surface: #ffffff;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
-  --text-primary: #09090b;
-  --text-secondary: #3f3f46;
-  --text-muted: #71717a;
-  --border: #e4e4e7;
-  --border-subtle: #f4f4f5;
-  --border-hover: #d4d4d8;
-  --nav-bg: rgba(255, 255, 255, 0.85);
-  --nav-border: #e4e4e7;
-  --pill-bg: #f4f4f5;
-  --pill-border: #e4e4e7;
-  --pill-text: #52525b;
+  --bg-card: #f0eee6;
+  --bg-card-hover: #e8e5da;
+  --text-primary: #1f1e1d;
+  --text-secondary: #454440;
+  --text-muted: #6b6962;
+  --border: #dedbd0;
+  --border-subtle: #e8e5da;
+  --border-hover: #b3afa3;
+  --nav-bg: #faf9f5;
+  --nav-border: #dedbd0;
+  --pill-bg: #f0eee6;
+  --pill-border: #dedbd0;
+  --pill-text: #5a5852;
+  --ramp-0: #ebe8de;
+  --ramp-1: #cbc7ba;
+  --ramp-2: #9a968a;
+  --ramp-3: #5e5b54;
+  --ramp-4: #1f1e1d;
   --color-scheme: light;
 }
 
 [data-theme="dark"] {
-  /* Dark Theme Tokens */
-  --bg: #09090b;
-  --bg-surface: #111113;
-  --bg-card: #0f0f12;
-  --bg-card-hover: #16161a;
-  --text-primary: #fafafa;
-  --text-secondary: #d4d4d8;
-  --text-muted: #a1a1aa;
-  --border: #222225;
-  --border-subtle: #18181b;
-  --border-hover: #383840;
-  --nav-bg: rgba(12, 12, 14, 0.85);
-  --nav-border: #222225;
-  --pill-bg: #161619;
-  --pill-border: #27272c;
-  --pill-text: #a1a1aa;
+  /* Dark Theme Tokens: warm near-black, project images carry the colour */
+  --bg: #0f0f0e;
+  --bg-surface: #191918;
+  --bg-card: #191918;
+  --bg-card-hover: #222220;
+  --text-primary: #faf9f5;
+  --text-secondary: #cfccc2;
+  --text-muted: #a6a39a;
+  --border: #2b2b28;
+  --border-subtle: #1f1f1d;
+  --border-hover: #55534d;
+  --nav-bg: #0f0f0e;
+  --nav-border: #2b2b28;
+  --pill-bg: #191918;
+  --pill-border: #2b2b28;
+  --pill-text: #a6a39a;
+  --ramp-0: #1c1c1a;
+  --ramp-1: #403f3b;
+  --ramp-2: #807d75;
+  --ramp-3: #b8b4a9;
+  --ramp-4: #faf9f5;
   --color-scheme: dark;
 }
 
@@ -475,34 +485,10 @@ body {
   opacity: 0;
 }
 
-/* leaving snapshot: wipe upward + darken */
-::view-transition-old(root) {
-  animation: 0.5s cubic-bezier(0.83, 0, 0.17, 1) oldUp forwards;
-  will-change: filter;
-}
-/* entering snapshot: reveal from bottom */
+/* Page change: a quick cross-fade, nothing slides or blurs */
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: 0.5s cubic-bezier(0.83, 0, 0.17, 1) newReveal forwards;
-  will-change: clip-path;
-}
-
-@keyframes oldUp {
-  from {
-    filter: blur(0px) brightness(1);
-    transform: translateY(0px);
-  }
-  to {
-    filter: blur(10px) brightness(0.5);
-    transform: translateY(-400px);
-  }
-}
-@keyframes newReveal {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+  animation-duration: 0.25s;
 }
 
 @keyframes fadeIn {
@@ -516,64 +502,79 @@ body {
   }
 }
 
-.journey-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.35;
-  animation: journey-drift 18s ease-in-out infinite;
-}
-
-.journey-orb-a {
-  top: 8%;
-  left: -6%;
-  height: 22rem;
-  width: 22rem;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.45), transparent 70%);
-}
-
-.journey-orb-b {
-  top: 42%;
-  right: -8%;
-  height: 24rem;
-  width: 24rem;
-  background: radial-gradient(circle, rgba(192, 132, 252, 0.4), transparent 70%);
-  animation-delay: -6s;
-}
-
-.journey-orb-c {
-  bottom: 4%;
-  left: 28%;
-  height: 18rem;
-  width: 18rem;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 70%);
-  animation-delay: -11s;
-}
-
-[data-theme="dark"] .journey-orb {
-  opacity: 0.5;
-}
-
-.journey-node {
-  animation: journey-pulse 2.8s ease-in-out infinite;
-}
-
-@keyframes journey-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
+/* ---------- Layout primitives ---------- */
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[90rem] px-5 md:px-10;
   }
-  50% {
-    transform: translate3d(24px, -18px, 0) scale(1.08);
+  .section {
+    @apply py-24 md:py-40;
+  }
+  .section-title {
+    @apply text-5xl leading-none font-medium tracking-[-0.045em] text-[var(--text-primary)] md:text-7xl;
+  }
+  .text-link {
+    @apply text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text-primary)];
+  }
+  .btn-solid {
+    @apply inline-flex h-12 items-center justify-center rounded-full bg-[var(--text-primary)] px-6 text-base font-medium whitespace-nowrap text-[var(--bg)] transition-opacity duration-200 hover:opacity-85;
+  }
+  .btn-line {
+    @apply inline-flex h-12 items-center justify-center rounded-full border border-[var(--border)] px-6 text-base font-medium whitespace-nowrap text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--text-primary)];
   }
 }
 
-@keyframes journey-pulse {
-  0%,
-  100% {
-    transform: scale(1);
+:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--text-primary);
+  color: var(--bg);
+}
+
+/* ---------- Hero name ---------- */
+.hero-name {
+  font-size: 30cqw;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  margin-left: -0.05em;
+}
+@media (min-width: 768px) {
+  .hero-name {
+    font-size: 16.2cqw;
+    white-space: nowrap;
   }
-  50% {
-    transform: scale(1.06);
+}
+.hero-word {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.06em 0.2em 0.05em;
+  margin: -0.08em -0.06em -0.2em -0.05em;
+  vertical-align: top;
+}
+.hero-word > span {
+  display: inline-block;
+  animation: hero-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

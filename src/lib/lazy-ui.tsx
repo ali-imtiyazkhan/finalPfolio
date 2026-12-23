@@ -1,12 +1,12 @@
 "use client"
 
 import * as motion from "motion/react-m"
-import { LazyMotion, domAnimation } from "motion/react"
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react"
 
 export const MotionWrapper = ({ children }: { children: React.ReactNode }) => {
   return (
     <LazyMotion strict features={domAnimation}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LazyMotion>
   )
 }

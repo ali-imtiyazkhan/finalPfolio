@@ -31,7 +31,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = "" }
     return (
       <button
         aria-label="Toggle theme"
-        className={`flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all ${className}`}
+        className={`flex h-10 w-10 items-center justify-center rounded-full ${className}`}
       >
         <span className="h-4 w-4" />
       </button>
@@ -44,7 +44,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = "" }
       type="button"
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className={`group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition-all duration-300 hover:scale-105 hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)] ${className}`}
+      className={`group relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text-primary)] ${className}`}
     >
       {theme === "dark" ? (
         // Sun icon (click to switch to light)
@@ -52,7 +52,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = "" }
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="var(--text-primary)"
+          stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -78,7 +78,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = "" }
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-4 w-4 text-slate-700 transition-transform duration-300 group-hover:-rotate-12"
+          className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12"
         >
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
         </svg>

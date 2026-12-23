@@ -9,9 +9,6 @@ import { Analytics } from "@vercel/analytics/next"
 import { bodyAttributes } from "../.zero-ui/attributes"
 
 import { ViewTransitions } from "@/lib/ViewTransition"
-import { BottomBlurOverlay } from "@/components/ui/BlurBottomOverlay"
-import { LazySplashCursor } from "@/lib/lazy-splash-cursor"
-import { DesktopCursor } from "@/lib/lazy-dot-cursor"
 import { breadcrumbSchema, contactPageSchema, profilePageSchema, webSiteSchema } from "@/config/schemas"
 import Script from "next/script"
 
@@ -20,7 +17,7 @@ const switzer = localFont({
   variable: "--font-switzer",
   display: "swap",
   style: "normal",
-  weight: "300 400 500 600 700",
+  weight: "300 700",
   fallback: ["helvetica", "sans-serif"],
   preload: true,
 })
@@ -60,7 +57,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
               (function() {
                 try {
                   var saved = localStorage.getItem('theme');
-                  var theme = saved ? saved : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                  var theme = saved === 'light' ? 'light' : 'dark';
                   document.documentElement.setAttribute('data-theme', theme);
                 } catch (e) {
                   document.documentElement.setAttribute('data-theme', 'dark');
@@ -70,15 +67,10 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
           }}
         />
       </head>
-      <body {...bodyAttributes} className="relative min-w-[300px] bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-200" data-mobile-menu="closed" data-scrolled="up">
+      <body {...bodyAttributes} className="relative min-w-[300px] bg-[var(--bg)] text-[var(--text-primary)] transition-colors duration-200">
         <MotionWrapper>
-          <DesktopCursor />
           <ViewTransitions />
-          <LazySplashCursor />
-          <div className="custom:mx-auto xxs:mx-3.5 pointer-events-none absolute inset-0 z-1 max-w-6xl [background-image:url('/assets/framer-noise.png')] [background-size:128px] bg-repeat opacity-6 md:mx-5 lg:mx-8" />
           <div className={`${switzer.variable} font-switzer subpixel-antialiased`}>
-            <div className="custom:mx-auto xxs:border-x pointer-events-none absolute inset-0 z-0 mx-3.5 max-w-6xl border-[var(--border)] md:mx-5 lg:mx-8" />
-            <BottomBlurOverlay />
             <TopBarV2 />
             {children}
 

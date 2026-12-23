@@ -1,61 +1,57 @@
 "use client"
 import { MotionValue } from "motion/react"
-import { StaticImageData } from "next/image"
-import { Card } from "./Card"
-import clsx from "clsx"
-import { Link } from "@/lib/Link"
+import Image, { StaticImageData } from "next/image"
 import { useRef } from "react"
 import { useCompositorSpring } from "@/hooks/useCompositorSpring"
-import { SITE_SLUGS } from "@/config/siteConfig"
 
 export type HeroOffset = {
   x: number
   y: number
   rot: number
   s: number
-  dx?: number // fine-tune X
-  dy?: number // fine-tune Y
 }
 
 export interface AnimatedCardProps {
   src: StaticImageData
-  alt: string
-  offset: HeroOffset
-  color: string
+  title: string
   type: string
+  href: string
+  offset: HeroOffset
   gridId: string
   progress: MotionValue<number>
-  dataText?: string
-  href?: string
 }
 
-export function AnimatedCard({ src, alt, offset, color, type, gridId, progress, dataText = "View Website ↗", href }: AnimatedCardProps) {
+export function AnimatedCard({ src, title, type, href, offset, gridId, progress }: AnimatedCardProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const safeOffset = offset ?? { x: 0, y: 0, rot: 0, s: 1 }
-  useCompositorSpring(ref, progress, safeOffset)
+  useCompositorSpring(ref, progress, offset)
+
   return (
-    <Link
-      data-text={dataText}
-      aria-label={alt}
-      target={href ? "_blank" : undefined}
-      href={href ?? `${SITE_SLUGS.projects}/${gridId}`}
-      data-grid-id={gridId}
-      className="reveal-false:pointer-events-none"
-    >
-      <div
-        ref={ref}
-        style={
-          {
-            "--tx": `${safeOffset.x ?? 0}px`,
-            "--ty": `${safeOffset.y ?? 0}px`,
-            "--rot": `${safeOffset.rot ?? 0}deg`,
-            "--sc": `${safeOffset.s ?? 1}`,
-          } as React.CSSProperties
-        }
-        className={clsx("group relative h-full w-full transform-gpu opacity-1 will-change-[transform,opacity] contain-content backface-hidden")}
-      >
-        <Card src={src} alt={alt} color={color} type={type} text={dataText} />
+    <a href={href} target="_blank" rel="noopener noreferrer" className="group reveal-false:pointer-events-none block">
+      {/* Measured by useOffset, so this box must never be transformed itself */}
+      <div data-grid-id={gridId} className="aspect-[16/10]">
+        <div
+          ref={ref}
+          className="relative h-full w-full overflow-hidden rounded-lg bg-[var(--bg-card)] opacity-0 ring-1 ring-white/10 will-change-transform"
+        >
+          <Image
+            src={src}
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        </div>
       </div>
-    </Link>
+      <div className="reveal-false:opacity-0 mt-5 flex items-baseline justify-between gap-4 transition-opacity duration-300">
+        <div>
+          <h3 className="text-2xl font-medium tracking-[-0.03em] md:text-3xl">{title}</h3>
+          <p className="mt-1 text-base text-[var(--text-muted)]">{type}</p>
+        </div>
+        <span className="shrink-0 text-base text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--text-primary)]">
+          {href.includes("github.com") ? "GitHub" : "Visit site"} <span aria-hidden="true">↗</span>
+        </span>
+      </div>
+    </a>
   )
 }

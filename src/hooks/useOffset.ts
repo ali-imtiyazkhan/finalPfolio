@@ -1,65 +1,42 @@
-import { useReducer, useRef } from "react"
-import { HeroOffset } from "../components/ProjectCard/AnimatedCard"
+import { useState } from "react"
 import { debounce } from "@/lib/utils"
 import { useIsoMorphicEffect } from "./uselsoMorphicEffict"
 
-const initialOffsets: Record<string, Partial<HeroOffset>> = {
-  codesync: {
-    x: 459.296875,
-    y: -748,
-  },
-  leetcodemate: {
-    x: 118.796875,
-    y: -748,
-  },
-  filekeeper: {
-    x: 459.296875,
-    y: -980.328125,
-  },
-  canavax: {
-    x: 118.796875,
-    y: -980.328125,
-  },
+export type StackOffset = {
+  x: number // centre of the hero target, relative to the card's own centre
+  y: number
+  s: number // scale that makes the card as wide as the hero target
+  width: number // hero target width in px
 }
 
+/** Measures how far each grid card sits from the hero target. `cardIds` must be a stable array. */
 export function useOffset(cardIds: string[]) {
-  const offsetsRef = useRef(initialOffsets)
-  const [, force] = useReducer((x) => x + 1, 0)
+  const [offsets, setOffsets] = useState<Record<string, StackOffset>>({})
 
   useIsoMorphicEffect(() => {
     const calc = () => {
-      const next: Record<string, Partial<HeroOffset>> = {}
-      let foundAny = false
+      const hero = document.querySelector("[data-stack-target-id]")?.getBoundingClientRect()
+      if (!hero?.width) return
+      const next: Record<string, StackOffset> = {}
       for (const id of cardIds) {
-        const grid = document.querySelector(`[data-grid-id="${id}"]`)
-        const hero = document.querySelector("[data-stack-target-id]")
-        if (!grid || !hero) continue
-        const g = grid.getBoundingClientRect()
-        const h = hero.getBoundingClientRect()
-        next[id] = { x: h.left - g.left, y: h.top - g.top }
-        foundAny = true
+        const card = document.querySelector(`[data-grid-id="${id}"]`)?.getBoundingClientRect()
+        if (!card?.width) continue
+        next[id] = {
+          x: hero.left + hero.width / 2 - (card.left + card.width / 2),
+          y: hero.top + hero.height / 2 - (card.top + card.height / 2),
+          s: hero.width / card.width,
+          width: hero.width,
+        }
       }
-      if (foundAny) {
-        offsetsRef.current = { ...offsetsRef.current, ...next }
-        force()
-      }
+      setOffsets(next)
     }
 
     const debouncedCalc = debounce(calc, 60)
-    window.addEventListener("resize", debouncedCalc)
     const ro = new ResizeObserver(debouncedCalc)
     ro.observe(document.documentElement)
-
-    // Run immediately and after layout settles
     calc()
-    const timer = setTimeout(calc, 150)
-
-    return () => {
-      window.removeEventListener("resize", debouncedCalc)
-      ro.disconnect()
-      clearTimeout(timer)
-    }
+    return () => ro.disconnect()
   }, [cardIds])
 
-  return offsetsRef.current
+  return offsets
 }

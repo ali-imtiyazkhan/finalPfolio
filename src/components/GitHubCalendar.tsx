@@ -1,65 +1,36 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
-import { GitHubCalendar } from "react-github-calendar"
-import { MotionDiv } from "@/lib/lazy-ui"
-import { Text } from "@/components/ui/Elements"
+import dynamic from "next/dynamic"
+import { useIsMobile } from "@/hooks/useMediaQuery"
+import { SITE_NAP } from "@/config/siteConfig"
 
-interface Props {
-  username: string
-}
+// The library renders differently on the server, which breaks hydration, so it is browser-only
+const GitHubCalendar = dynamic(() => import("react-github-calendar").then((m) => m.GitHubCalendar), { ssr: false })
 
-export const GitHubContributionGraph = ({ username }: Props) => {
-  const [colorScheme, setColorScheme] = useState<"light" | "dark">("dark")
+// CSS variables, so the graph follows the theme without any JS
+const RAMP = ["var(--ramp-0)", "var(--ramp-1)", "var(--ramp-2)", "var(--ramp-3)", "var(--ramp-4)"]
 
-  useEffect(() => {
-    const updateTheme = () => {
-      const theme = document.documentElement.getAttribute("data-theme") as "light" | "dark" | null
-      setColorScheme(theme === "light" ? "light" : "dark")
-    }
-
-    updateTheme()
-    window.addEventListener("themechange", updateTheme)
-    const observer = new MutationObserver(updateTheme)
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
-
-    return () => {
-      window.removeEventListener("themechange", updateTheme)
-      observer.disconnect()
-    }
-  }, [])
+export const GitHubContributionGraph = ({ username }: { username: string }) => {
+  const isMobile = useIsMobile()
 
   return (
-    <MotionDiv
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: 0.2 }}
-      className="mt-12 flex flex-col gap-6"
-    >
-      <div className="flex items-center gap-2">
-        <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-        <Text as="h3" size="sm" className="font-medium text-[var(--text-primary)] uppercase tracking-wider">
-          Github Contributions
-        </Text>
+    <div>
+      <div className="mb-8 flex items-baseline justify-between gap-4">
+        <h3 className="text-2xl font-medium tracking-[-0.03em] md:text-3xl">A year on GitHub</h3>
+        <a href={SITE_NAP.profiles.github} target="_blank" rel="noopener noreferrer" className="text-link shrink-0">
+          Profile <span aria-hidden="true">↗</span>
+        </a>
       </div>
-
-      <div className="custom-shadow w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-6 transition-colors duration-200 md:p-8">
+      <div className="min-h-40 md:min-h-60 text-[var(--text-muted)]">
         <GitHubCalendar
           username={username}
-          blockSize={12}
-          blockMargin={4}
+          blockSize={isMobile ? 11 : 20}
+          blockMargin={isMobile ? 3 : 5}
+          blockRadius={2}
           fontSize={14}
-          colorScheme={colorScheme}
-          theme={{
-            light: ["#f1f5f9", "#bbf7d0", "#4ade80", "#22c55e", "#166534"],
-            dark: ["#18181b", "#0e4429", "#006d32", "#26a641", "#39d353"],
-          }}
-          style={{
-            color: colorScheme === "dark" ? "#a1a1aa" : "#64748b",
-          }}
+          theme={{ light: RAMP, dark: RAMP }}
         />
       </div>
-    </MotionDiv>
+    </div>
   )
 }

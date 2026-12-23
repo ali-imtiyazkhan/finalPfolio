@@ -37,7 +37,7 @@ export const SITE_SLUGS = {
   home: "/",
   projects: "/projects",
   contact: "/#contact",
-  about: "/#about-Imtiyaz A. Khan",
+  about: "/#about",
   projectLinks: {
     iao: "https://blog-website-9qk3.vercel.app/",
     automedics: "https://github.com/ali-imtiyazkhan",

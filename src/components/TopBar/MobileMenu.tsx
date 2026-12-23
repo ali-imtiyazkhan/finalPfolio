@@ -1,45 +1,50 @@
 "use client"
-import clsx from "clsx"
+import { useRef } from "react"
 import { Link } from "@/lib/Link"
-import { useUI } from "@react-zero-ui/core"
-import { SITE_SLUGS } from "@/config/siteConfig"
 
-export const MobileMenu: React.FC<{ navItems: { name: string; href: string }[] }> = ({ navItems }) => {
-  const [, setMobileMenu] = useUI<"open" | "closed">("mobile-menu", "closed")
+interface MobileMenuProps {
+  navItems: { name: string; href: string }[]
+  resume: string
+}
+
+/** Full-screen menu on a native <dialog>: focus trap, Escape and inert background come for free. */
+export const MobileMenu: React.FC<MobileMenuProps> = ({ navItems, resume }) => {
+  const ref = useRef<HTMLDialogElement>(null)
+  const close = () => ref.current?.close()
+  const itemClass = "block py-3 text-5xl font-medium tracking-[-0.045em]"
 
   return (
-    <ul className={clsx("mobile-menu-container flex flex-col gap-3 rounded-b-lg border-[var(--border)] px-4 transition-all duration-300 ease-in-out md:hidden")}>
-      {navItems.map((item, index) => (
-        <li
-          key={item.name}
-          className="mobile-menu-item transform text-lg transition-all duration-300 ease-in-out"
-          style={{ "--index": index } as React.CSSProperties}
-        >
-          <Link href={item.href} onClick={() => setMobileMenu("closed")} className="block pt-4 font-medium text-[var(--text-primary)]">
-            {item.name}
-          </Link>
-        </li>
-      ))}
-      <li className={clsx("mobile-menu-item transform pt-3 transition-all duration-300 ease-in-out")}>
-        <Link
-          href={SITE_SLUGS.contact}
-          onClick={() => setMobileMenu("closed")}
-          className="bubble-hover block rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-2 text-center font-medium text-[var(--text-primary)] shadow-sm duration-300 hover:border-[var(--border-hover)]"
-        >
-          Contact
-        </Link>
-      </li>
-      <li className={clsx("mobile-menu-item transform pt-3 pb-4 transition-all duration-300 ease-in-out")}>
-        <a
-          href="/Imtiyaz_Khan_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setMobileMenu("closed")}
-          className="bubble-hover block rounded-full border border-[var(--border)] bg-[var(--text-primary)] px-3 py-2 text-center font-medium text-[var(--bg)] shadow-sm duration-300 hover:opacity-90"
-        >
-          Resume ↓
-        </a>
-      </li>
-    </ul>
+    <div className="md:hidden">
+      <button type="button" aria-haspopup="dialog" onClick={() => ref.current?.showModal()} className="ml-2 h-11 pl-2">
+        Menu
+      </button>
+      <dialog
+        ref={ref}
+        aria-label="Menu"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-[var(--bg)] text-[var(--text-primary)] backdrop:bg-transparent"
+      >
+        <div className="flex h-full flex-col px-5 pb-10">
+          <div className="flex h-16 shrink-0 items-center justify-end">
+            <button type="button" onClick={close} className="h-11 pl-2">
+              Close
+            </button>
+          </div>
+          <ul className="mt-auto">
+            {navItems.map((item) => (
+              <li key={item.name}>
+                <Link href={item.href} onClick={close} className={itemClass}>
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href={resume} target="_blank" rel="noopener noreferrer" onClick={close} className={itemClass}>
+                Resume
+              </a>
+            </li>
+          </ul>
+        </div>
+      </dialog>
+    </div>
   )
 }

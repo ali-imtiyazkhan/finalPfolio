@@ -34,15 +34,13 @@ export const metadata: Metadata = {
 
 const PortfolioPage: React.FC = () => {
   return (
-    <main className="overflow-hidden">
+    <main className="overflow-x-clip">
       <HeroV2 />
-      <div className="border-b border-[var(--border)]" />
       <ProjectsSection />
       <AboutSectionV2 />
       <ServicesSectionV2 />
       <ExperienceTimeline />
       <RecruiterContact />
-
     </main>
   )
 }
